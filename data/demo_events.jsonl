@@ -1,0 +1,15 @@
+{"timestamp": "2026-01-01T00:00:00+00:00", "source": "198.51.100.77", "target": "10.0.0.20", "service": "https", "action": "probe_0", "stage": "reconnaissance", "event_id": "demo-1", "sensor": "synthetic"}
+{"timestamp": "2026-01-01T00:00:03+00:00", "source": "198.51.100.77", "target": "10.0.0.20", "service": "https", "action": "probe_1", "stage": "reconnaissance", "event_id": "demo-2", "sensor": "synthetic"}
+{"timestamp": "2026-01-01T00:00:06+00:00", "source": "198.51.100.77", "target": "10.0.0.20", "service": "https", "action": "probe_2", "stage": "reconnaissance", "event_id": "demo-3", "sensor": "synthetic"}
+{"timestamp": "2026-01-01T00:00:09+00:00", "source": "198.51.100.77", "target": "10.0.0.20", "service": "https", "action": "probe_3", "stage": "reconnaissance", "event_id": "demo-4", "sensor": "synthetic"}
+{"timestamp": "2026-01-01T00:00:12+00:00", "source": "198.51.100.77", "target": "10.0.0.20", "service": "https", "action": "probe_4", "stage": "discovery", "event_id": "demo-5", "sensor": "synthetic"}
+{"timestamp": "2026-01-01T00:00:15+00:00", "source": "198.51.100.77", "target": "10.0.0.20", "service": "https", "action": "probe_0", "stage": "discovery", "event_id": "demo-6", "sensor": "synthetic"}
+{"timestamp": "2026-01-01T00:00:18+00:00", "source": "198.51.100.77", "target": "10.0.0.20", "service": "https", "action": "probe_1", "stage": "discovery", "event_id": "demo-7", "sensor": "synthetic"}
+{"timestamp": "2026-01-01T00:00:21+00:00", "source": "198.51.100.77", "target": "10.0.0.20", "service": "https", "action": "probe_2", "stage": "discovery", "event_id": "demo-8", "sensor": "synthetic"}
+{"timestamp": "2026-01-01T00:00:24+00:00", "source": "198.51.100.77", "target": "10.0.0.20", "service": "https", "action": "probe_3", "stage": "initial_access", "event_id": "demo-9", "sensor": "synthetic"}
+{"timestamp": "2026-01-01T00:00:27+00:00", "source": "198.51.100.77", "target": "10.0.0.20", "service": "https", "action": "probe_4", "stage": "initial_access", "event_id": "demo-10", "sensor": "synthetic"}
+{"timestamp": "2026-01-01T00:00:30+00:00", "source": "198.51.100.77", "target": "10.0.0.20", "service": "https", "action": "probe_0", "stage": "initial_access", "event_id": "demo-11", "sensor": "synthetic"}
+{"timestamp": "2026-01-01T00:00:33+00:00", "source": "198.51.100.77", "target": "10.0.0.20", "service": "https", "action": "probe_1", "stage": "initial_access", "event_id": "demo-12", "sensor": "synthetic"}
+{"timestamp": "2026-01-01T00:05:00+00:00", "source": "10.0.0.5", "target": "10.0.0.20", "service": "https", "action": "health_check", "stage": "maintenance", "event_id": "health-1", "sensor": "synthetic"}
+{"timestamp": "2026-01-01T00:05:30+00:00", "source": "10.0.0.5", "target": "10.0.0.20", "service": "https", "action": "health_check", "stage": "maintenance", "event_id": "health-2", "sensor": "synthetic"}
+{"timestamp": "2026-01-01T00:06:00+00:00", "source": "10.0.0.5", "target": "10.0.0.20", "service": "https", "action": "health_check", "stage": "maintenance", "event_id": "health-3", "sensor": "synthetic"}

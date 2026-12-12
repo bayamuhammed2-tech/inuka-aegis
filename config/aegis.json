@@ -1,0 +1,23 @@
+{
+  "thresholds": {
+    "window_seconds": 60,
+    "minimum_events": 5,
+    "burst_events": 10,
+    "burst_points": 30,
+    "action_variations": 4,
+    "variation_points": 25,
+    "target_diversity": 3,
+    "diversity_points": 20,
+    "stage_progression": 3,
+    "progression_points": 25,
+    "high_score": 70
+  },
+  "authorized_sources": [
+    {
+      "source": "10.0.0.5/32",
+      "reason": "Example lab health-check host",
+      "starts_at": "2020-01-01T00:00:00Z",
+      "ends_at": "2030-01-01T00:00:00Z"
+    }
+  ]
+}
