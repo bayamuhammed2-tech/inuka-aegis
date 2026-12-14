@@ -22,8 +22,9 @@ def main() -> int:
     args = parser.parse_args()
     path = Path(args.output)
     path.parent.mkdir(parents=True, exist_ok=True)
-    path.write_text("".join(json.dumps(event) + "\n" for event in generate()), encoding="utf-8")
-    print(f"Wrote {len(generate())} synthetic events to {path}")
+    events = generate()
+    path.write_text("".join(json.dumps(event) + "\n" for event in events), encoding="utf-8")
+    print(f"Wrote {len(events)} synthetic events to {path}")
     return 0
 
 

@@ -1,0 +1,33 @@
+name: Bug report
+description: Report a reproducible problem with the current prototype
+title: "[Bug]: "
+body:
+  - type: markdown
+    attributes:
+      value: "Please do not include real security logs, credentials, personal data, or exploit details."
+  - type: input
+    id: version
+    attributes:
+      label: AEGIS version or commit
+      placeholder: "0.3.0"
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: OS and Python version
+      placeholder: "Windows 11, Python 3.12"
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Command and sanitized reproduction steps
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected and observed behavior
+    validations:
+      required: true

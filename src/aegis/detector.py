@@ -35,8 +35,48 @@ def is_authorized(source: str, policy: dict[str, Any], when: datetime) -> bool:
     return any(_matches(source, item, when) for item in policy.get("authorized_sources", []))
 
 
+def validate_config(config: dict[str, Any]) -> None:
+    """Reject malformed policy and unsafe threshold values before analysis."""
+    if not isinstance(config, dict):
+        raise ValueError("configuration must be a JSON object")
+    thresholds = config.get("thresholds", {})
+    if not isinstance(thresholds, dict):
+        raise ValueError("thresholds must be a JSON object")
+    positive = {"window_seconds", "minimum_events", "burst_events", "action_variations", "target_diversity", "stage_progression", "high_score"}
+    nonnegative = {"burst_points", "variation_points", "diversity_points", "progression_points"}
+    for key in positive | nonnegative:
+        if key not in thresholds:
+            continue
+        value = thresholds[key]
+        if isinstance(value, bool) or not isinstance(value, int):
+            raise ValueError(f"threshold {key} must be an integer")
+        if (key in positive and value <= 0) or (key in nonnegative and value < 0):
+            qualifier = "positive" if key in positive else "nonnegative"
+            raise ValueError(f"threshold {key} must be {qualifier}")
+    entries = config.get("authorized_sources", [])
+    if not isinstance(entries, list):
+        raise ValueError("authorized_sources must be a JSON array")
+    for index, entry in enumerate(entries):
+        if not isinstance(entry, dict) or not isinstance(entry.get("source"), str):
+            raise ValueError(f"authorized_sources[{index}] needs a source CIDR string")
+        try:
+            ipaddress.ip_network(entry["source"], strict=False)
+        except ValueError as error:
+            raise ValueError(f"authorized_sources[{index}].source is not a valid IP or CIDR") from error
+        for bound in ("starts_at", "ends_at"):
+            if entry.get(bound):
+                try:
+                    _time(entry[bound])
+                except (TypeError, ValueError) as error:
+                    raise ValueError(f"authorized_sources[{index}].{bound} must be ISO 8601") from error
+        if entry.get("starts_at") and entry.get("ends_at"):
+            if _time(entry["starts_at"]) > _time(entry["ends_at"]):
+                raise ValueError(f"authorized_sources[{index}] starts_at must not be later than ends_at")
+
+
 def analyze(events: list[dict[str, Any]], config: dict[str, Any]) -> list[dict[str, Any]]:
     """Create findings for source/target sessions; scores are heuristic points."""
+    validate_config(config)
     thresholds = config.get("thresholds", {})
     window = timedelta(seconds=int(thresholds.get("window_seconds", 60)))
     minimum = int(thresholds.get("minimum_events", 5))
@@ -85,6 +125,7 @@ def analyze(events: list[dict[str, Any]], config: dict[str, Any]) -> list[dict[s
                 "severity": "high" if score >= int(thresholds.get("high_score", 70)) else "medium",
                 "signals": signals,
                 "event_ids": [e["event_id"] for e in cohort if e.get("event_id")],
+                "event_refs": [e.get("event_id") or f"record:{e.get('record_number', '?')}" for e in cohort],
                 "sensors": sorted({e["sensor"] for e in cohort}),
                 "recommendation": "Review the source, raw event evidence, and authorization records. No containment was performed.",
             })

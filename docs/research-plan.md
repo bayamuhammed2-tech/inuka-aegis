@@ -6,7 +6,7 @@ Does cross-event temporal correlation plus an explicit authorization policy impr
 
 ## Current state
 
-The v0.2 implementation is a deterministic heuristic over exported events. It provides a runnable pipeline and baseline signals, but it has no labelled benchmark, precision/recall measurements, calibration, live sensor integration, or evidence that its scores generalize. Scores are points, never probabilities.
+The v0.3 implementation is a deterministic heuristic over exported events, with input adapters, tests, and traceable findings. It has no labelled benchmark, precision/recall measurements, calibration, live sensor integration, or evidence that its scores generalize. Scores are points, never probabilities.
 
 ## Next experiment
 
